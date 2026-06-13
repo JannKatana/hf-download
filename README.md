@@ -26,9 +26,9 @@ From the repo folder, in PowerShell:
 .\install.ps1
 ```
 
-This copies the script into `%USERPROFILE%\.local\bin`, creates a `hf_download.cmd`
+This copies the script into `%USERPROFILE%\.local\bin`, creates an `hfd.cmd`
 shim, and adds that folder to your user PATH if needed. Open a **new** terminal
-afterward, then run `hf_download` from anywhere.
+afterward, then run `hfd` from anywhere.
 
 Custom install location:
 
@@ -40,23 +40,23 @@ Custom install location:
 
 ```powershell
 # Download into the current folder
-hf_download "https://huggingface.co/MIUProject/VNCCS/resolve/main/models/controlnet/SDXL/AnytestV4.safetensors?download=true"
+hfd "https://huggingface.co/MIUProject/VNCCS/resolve/main/models/controlnet/SDXL/AnytestV4.safetensors?download=true"
 
 # Several files at once
-hf_download "<url1>" "<url2>"
+hfd "<url1>" "<url2>"
 
 # Save into a specific folder
-hf_download "<url>" -o "E:\models\controlnet"
+hfd "<url>" -o "E:\models\controlnet"
 
 # Rename the output file
-hf_download "<url>" --name anytest_v4.safetensors
+hfd "<url>" --name anytest_v4.safetensors
 ```
 
 Gated or private repos:
 
 ```powershell
 $env:HF_TOKEN = "hf_xxx"
-hf_download "<url>"
+hfd "<url>"
 ```
 
 ## Run without installing
@@ -67,6 +67,6 @@ uv run hf_download.py "<url>"
 
 ## Uninstall
 
-Delete `hf_download.py` and `hf_download.cmd` from your install directory
+Delete `hf_download.py` and `hfd.cmd` from your install directory
 (`%USERPROFILE%\.local\bin` by default), and remove that folder from your user
 PATH if you no longer need it.

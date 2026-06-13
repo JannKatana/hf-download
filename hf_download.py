@@ -4,13 +4,16 @@
 # ///
 """Simple Hugging Face model downloader.
 
-Usage:
-    uv run hf_download.py <url> [<url> ...]
-    uv run hf_download.py <url> -o <output_dir>
-    uv run hf_download.py <url> --name custom_name.safetensors
+Usage (installed as `hfd`):
+    hfd <url> [<url> ...]
+    hfd <url> -o <output_dir>
+    hfd <url> --name custom_name.safetensors
+
+Or without installing:
+    uv run hf_download.py <url>
 
 Example:
-    uv run hf_download.py "https://huggingface.co/MIUProject/VNCCS/resolve/main/models/controlnet/SDXL/AnytestV4.safetensors?download=true"
+    hfd "https://huggingface.co/MIUProject/VNCCS/resolve/main/models/controlnet/SDXL/AnytestV4.safetensors?download=true"
 
 Set HF_TOKEN in the environment to download from gated/private repos.
 """
@@ -72,7 +75,7 @@ def download(url: str, dest: Path, token: str | None) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Download Hugging Face models.")
+    parser = argparse.ArgumentParser(prog="hfd", description="Download Hugging Face models.")
     parser.add_argument("urls", nargs="+", help="Hugging Face resolve URL(s).")
     parser.add_argument(
         "-o", "--output-dir", default=".", help="Directory to save into (default: cwd)."

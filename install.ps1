@@ -39,12 +39,19 @@ Write-Host "Copied script  -> $scriptDst"
 
 # Write the .cmd shim. %~dp0 is the shim's own folder, so it always finds the
 # script next to itself; %* forwards all arguments.
-$shimPath = Join-Path $InstallDir "hf_download.cmd"
+$shimPath = Join-Path $InstallDir "hfd.cmd"
 @"
 @echo off
 uv run --script "%~dp0hf_download.py" %*
 "@ | Set-Content -Path $shimPath -Encoding ASCII
 Write-Host "Created shim   -> $shimPath"
+
+# Remove the old shim name from a previous install, if present.
+$oldShim = Join-Path $InstallDir "hf_download.cmd"
+if (Test-Path $oldShim) {
+    Remove-Item $oldShim -Force
+    Write-Host "Removed old    -> $oldShim"
+}
 
 # Ensure install dir is on the user PATH.
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
@@ -60,4 +67,4 @@ if (-not $onPath) {
 
 Write-Host ""
 Write-Host "Done. Try it:" -ForegroundColor Green
-Write-Host '  hf_download "https://huggingface.co/<repo>/resolve/main/<file>?download=true"'
+Write-Host '  hfd "https://huggingface.co/<repo>/resolve/main/<file>?download=true"'
