@@ -1,0 +1,17 @@
+# Downloaded model files
+*.safetensors
+*.ckpt
+*.bin
+*.pt
+*.pth
+*.gguf
+*.part
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+Thumbs.db
+.DS_Store
